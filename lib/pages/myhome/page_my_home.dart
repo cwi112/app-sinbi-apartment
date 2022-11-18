@@ -3,10 +3,12 @@ import 'package:app_sinbi_apartment/components/component_my_info_list.dart';
 import 'package:app_sinbi_apartment/components/component_notification.dart';
 import 'package:app_sinbi_apartment/components/component_subtitle_design.dart';
 import 'package:app_sinbi_apartment/components/component_title_design.dart';
+import 'package:app_sinbi_apartment/functions/token_lib.dart';
 import 'package:app_sinbi_apartment/model/myhome/house_member_name_list.dart';
 import 'package:app_sinbi_apartment/model/myhome/my_info_item.dart';
 import 'package:app_sinbi_apartment/repository/repo_my_home.dart';
 import 'package:bot_toast/bot_toast.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class PageMyHome extends StatefulWidget {
@@ -25,6 +27,11 @@ class _PageMyHomeState extends State<PageMyHome> {
     super.initState();
     _loadList();
     _loadItem();
+  }
+
+  Future<void> _logout(BuildContext context) async {
+    // functions/token_lib.dart 에서 만든 로그아웃 기능 호출
+    TokenLib.logout(context);
   }
 
   Future<void> _loadList() async {
@@ -76,15 +83,35 @@ class _PageMyHomeState extends State<PageMyHome> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ListView(
-          controller: _scrollController,
-          children: [
-                ComponentTitleDesign(title: '그랑시티자이'),
-                SizedBox(height: 50),
-                ComponentSubtitleDesign(title: '내 정보'),
-                _buildInfo(),
-                ComponentSubtitleDesign(title: '관리비')
-          ]
+      body: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Column(
+            children: [
+                  ComponentTitleDesign(title: '그랑시티자이'),
+                  SizedBox(height: 50),
+                  ComponentSubtitleDesign(title: '내 정보'),
+                  _buildInfo(),
+                  ComponentSubtitleDesign(title: '관리비')
+            ]
+        ),
+      ),
+      bottomSheet: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          TextButton(
+              onPressed: () {
+                _showDialog();
+              },
+              child: const Text(
+                  '로그아웃',
+                  style: TextStyle(
+                      color: Colors.grey,
+                      decoration: TextDecoration.underline,
+                      decorationStyle: TextDecorationStyle.solid,
+                      decorationThickness: 5)
+              ),
+          ),
+        ],
       ),
     );
   }
@@ -135,6 +162,33 @@ class _PageMyHomeState extends State<PageMyHome> {
             ],
         ),
       ),
+    );
+  }
+
+  void _showDialog() {
+    showDialog(
+        context: context,
+        barrierDismissible: true,
+        builder: (BuildContext context) {
+          return CupertinoAlertDialog(
+            content: const Text('로그아웃하시겠습니까??'),
+            actions: [
+              TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: const Text('취소')
+              ),
+              TextButton(
+                  onPressed: () {
+                    _logout(context);
+                  },
+
+                  child: const Text('확인')
+              ),
+            ],
+          );
+        }
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:app_sinbi_apartment/components/component_complain_list.dart';
+import 'package:app_sinbi_apartment/components/component_count_title.dart';
 import 'package:app_sinbi_apartment/components/component_cupertino.dart';
 import 'package:app_sinbi_apartment/components/component_notification.dart';
 import 'package:app_sinbi_apartment/components/component_refresh_button.dart';
@@ -55,11 +56,8 @@ class _PageTabViewCompleteState extends State<PageTabViewComplete> {
       scrollDirection: Axis.vertical,
       child: Column(
         children: [
-          ComponentRefreshButton(
-            action1Callback: () {
-              _loadComplete();
-            },
-            action1Icon: Icons.refresh_outlined,
+          Container(
+            child: ComponentCountTitle(icon: Icons.account_box, count: _totalItemCount, unitName: '건', itemName: '민원'),
           ),
           ListView.builder(
               physics: NeverScrollableScrollPhysics(),

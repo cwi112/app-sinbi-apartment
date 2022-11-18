@@ -7,6 +7,7 @@ import 'package:app_sinbi_apartment/components/component_title_design.dart';
 import 'package:app_sinbi_apartment/config/config_color.dart';
 import 'package:app_sinbi_apartment/model/complain/complain_list_item.dart';
 import 'package:app_sinbi_apartment/pages/complain/page_complain_detail.dart';
+import 'package:app_sinbi_apartment/pages/complain/page_set_complain.dart';
 import 'package:app_sinbi_apartment/pages/complain/page_tab_view_complete.dart';
 import 'package:app_sinbi_apartment/pages/complain/page_tab_view_ongoing.dart';
 import 'package:app_sinbi_apartment/pages/complain/page_tab_view_received.dart';
@@ -68,7 +69,7 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
               ComponentTitleDesign(title: '민원창구'),
               SizedBox(height: 15),
               Container(
-                margin: EdgeInsets.fromLTRB(20, 0, 0, 0),
+                margin: EdgeInsets.fromLTRB(10, 0, 0, 0),
                 child: Row(
                   children: [
                     Icon(Icons.info_outline_rounded, size: 12, color: Colors.blue),
@@ -77,23 +78,24 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
                   ],
                 ),
               ),
-          SingleChildScrollView(
-            child: DefaultTabController(
+          DefaultTabController(
                 length: 4, // length of tabs
                 initialIndex: 0,
                 child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          Container(
-                            margin: const EdgeInsets.fromLTRB(20, 0, 10, 0),
-                            child: ComponentCountTitle(icon: Icons.account_box, count: _totalItemCount, unitName: '건', itemName: '민원'),
-                          ),
                           TextButton(
-                              onPressed: () {
-
+                              onPressed: () async {
+                                await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(builder:
+                                        (context) => PageSetComplain())).then((value) => {
+                                          setState(() {
+                                            _loadList();
+                                          })
+                                });
                               },
                               child: Text('글쓰기')
                           )
@@ -101,7 +103,7 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
                       ),
                       Container(
                         color: Colors.white,
-                        margin: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                        margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
                         child: TabBar(
                           labelColor: Colors.black,
                           unselectedLabelColor: Colors.grey,
@@ -128,7 +130,6 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
                           )
                       ),
                     ])),
-          ),
         ]),
       ),
       backgroundColor: Colors.white,
@@ -137,19 +138,27 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
 
   Widget _buildAllList() {
     return SingleChildScrollView(
-      child: ListView.builder(
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemCount: _list.length,
-              itemBuilder: (_, index) => ComponentComplainList(
-                  complainListItem: _list[index],
-                  callback: () async {
-                    await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => PageComplainDetail(
-                                complainId: _list[index].complainId)));
-                  })),
+      child: Column(
+        children: [
+          Container(
+            child: ComponentCountTitle(icon: Icons.account_box, count: _totalItemCount, unitName: '건', itemName: '민원'),
+          ),
+          ListView.builder(
+                  controller: _scrollController,
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemCount: _list.length,
+                  itemBuilder: (_, index) => ComponentComplainList(
+                      complainListItem: _list[index],
+                      callback: () async {
+                        await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => PageComplainDetail(
+                                    complainId: _list[index].complainId)));
+                      })),
+        ],
+      ),
     );
   }
 }

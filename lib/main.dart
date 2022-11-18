@@ -1,3 +1,4 @@
+import 'package:app_sinbi_apartment/pages/example.dart';
 import 'package:app_sinbi_apartment/pages/page_index.dart';
 import 'package:app_sinbi_apartment/pages/page_login.dart';
 import 'package:bot_toast/bot_toast.dart';

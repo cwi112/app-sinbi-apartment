@@ -1,5 +1,6 @@
 import 'package:app_sinbi_apartment/components/component_cupertino.dart';
 import 'package:app_sinbi_apartment/components/component_notification.dart';
+import 'package:app_sinbi_apartment/components/component_title_design.dart';
 import 'package:app_sinbi_apartment/config/config_form_validator.dart';
 import 'package:app_sinbi_apartment/functions/token_lib.dart';
 import 'package:app_sinbi_apartment/middleware_login_check/middleware_login_check.dart';
@@ -19,6 +20,7 @@ class PageLogin extends StatefulWidget {
 
 class _PageLoginState extends State<PageLogin> {
   final _formKey = GlobalKey<FormBuilderState>();
+  Pattern pattern = r'^[a-zA-Z]{1}[a-zA-Z0-9]{4,19}$';
 
   Future<void> _doLogin(LoginRequest request) async {
     BotToast.showCustomLoading(toastBuilder: (cancelFunc) {
@@ -34,7 +36,7 @@ class _PageLoginState extends State<PageLogin> {
         subTitle: '로그인에 성공하였습니다.',
       ).call();
 
-      TokenLib.setToken(result.data.residentId.toString());
+      TokenLib.setToken(result.data.token.toString());
       MiddlewareLoginCheck().check(context);
 
     }).catchError((err) {
@@ -59,11 +61,13 @@ class _PageLoginState extends State<PageLogin> {
     return SingleChildScrollView(
       child: Column(
         children: [
+          ComponentTitleDesign(title: '로그인'),
           FormBuilder(
               key: _formKey,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Column(
                 children: [
+                  SizedBox(height: 50),
                   Container(
                       margin: const EdgeInsets.fromLTRB(40, 0, 40, 0),
                       child: FormBuilderTextField(
@@ -73,8 +77,9 @@ class _PageLoginState extends State<PageLogin> {
                         textAlign: TextAlign.center,
                         name: 'username',
                         validator: FormBuilderValidators.compose([
+                          FormBuilderValidators.match(pattern.toString(), errorText: formErrorMatchUsername),
                           FormBuilderValidators.required(errorText: formErrorRequired),
-                          FormBuilderValidators.minLength(5, errorText: formErrorMinLength(5)),
+                          FormBuilderValidators.minLength(8, errorText: formErrorMinLength(8)),
                           FormBuilderValidators.maxLength(20, errorText: formErrorMaxLength(20)),
                         ]),
                         decoration: const InputDecoration(
@@ -113,10 +118,10 @@ class _PageLoginState extends State<PageLogin> {
                       width: 335,
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(
-                            backgroundColor: Colors.amber
-                        ),
+                            backgroundColor: Colors.lightBlue),
                         onPressed: () {
-                          if (_formKey.currentState?.saveAndValidate() ?? false) {
+                          if (_formKey.currentState?.saveAndValidate() ??
+                              false) {
                             LoginRequest request = LoginRequest(
                               _formKey.currentState!.fields['username']!.value,
                               _formKey.currentState!.fields['password']!.value,
@@ -124,9 +129,45 @@ class _PageLoginState extends State<PageLogin> {
                             _doLogin(request);
                           }
                         },
-                        child: const Text('로그인', style: TextStyle(color: Colors.white)),
-                      )
-                  ),
+                        child: const Text('로그인',
+                            style: TextStyle(color: Colors.white)),
+                      )),
+                  SizedBox(height: 30),
+                  Container(
+                    margin: EdgeInsets.fromLTRB(10, 0, 10, 0),
+                    height: 100,
+                    width: 340,
+                    decoration: BoxDecoration(
+                        border: Border.all(color: Colors.redAccent)),
+                    child: Container(
+                      margin: EdgeInsets.fromLTRB(7, 10, 7, 10),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Row(
+                            children: [
+                              Text('상대방이 불쾌할 수 있는 내용은 삼가 바랍니다.',
+                                  style: TextStyle(fontSize: 14)),
+                            ],
+                          ),
+                          SizedBox(height: 7),
+                          Row(
+                            children: [
+                              Text('타인의 계정을 무단 사용 시 제재 대상이 될 수 있습니다.',
+                                  style: TextStyle(fontSize: 14)),
+                            ],
+                          ),
+                          SizedBox(height: 7),
+                          Row(
+                            children: [
+                              Text('계정 생성은 관리사무소로 문의 바랍니다.',
+                                  style: TextStyle(fontSize: 14)),
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                  )
                 ],
               ))
         ],

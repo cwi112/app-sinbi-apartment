@@ -100,13 +100,13 @@ class _PageVisitCarState extends State<PageVisitCar> {
                   SizedBox(height: 7),
                   Row(
                     children: [
-                      Text('방문일자를 정확하게 기입해주세요.',style: TextStyle(fontSize: 14)),
+                      Text('방문 일자를 정확하게 기입해 주세요.',style: TextStyle(fontSize: 14)),
                     ],
                   ),
                   SizedBox(height: 7),
                   Row(
                     children: [
-                      Text('기간 연장의 경우 경비실로 문의바랍니다.',style: TextStyle(fontSize: 14)),
+                      Text('기간 연장의 경우 경비실로 문의 바랍니다.',style: TextStyle(fontSize: 14)),
                     ],
                   )
                 ],

@@ -1,20 +1,20 @@
 import 'package:app_sinbi_apartment/model/login/login_response.dart';
 
-class LoginCommonResult {
+class LoginSingleResult {
   bool isSuccess;
   int code;
   String msg;
   LoginResponse data;
 
-  LoginCommonResult(
+  LoginSingleResult(
       this.isSuccess,
       this.code,
       this.msg,
       this.data
       );
 
-  factory LoginCommonResult.fromJson(Map<String, dynamic> json) {
-    return LoginCommonResult(
+  factory LoginSingleResult.fromJson(Map<String, dynamic> json) {
+    return LoginSingleResult(
         json['isSuccess'],
         json['code'],
         json['msg'],

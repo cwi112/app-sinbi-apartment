@@ -20,20 +20,21 @@ class _PageIndexState extends State<PageIndex> {
     final _kTabPages = <Widget>[
       const PageHome(),
       const Text('asd'),
-      const Text('asd'),
       const PageVisitCar(),
       const PageMyHome(),
     ];
     final _kBottmonNavBarItems = <BottomNavigationBarItem>[
-      const BottomNavigationBarItem(icon: Icon(Icons.home_outlined, color: Colors.white), label: '우리아파트'),
-      const BottomNavigationBarItem(icon: Icon(Icons.alarm, color: Colors.white), label: '입주민\n라운지'),
-      const BottomNavigationBarItem(icon: Icon(Icons.trip_origin, color: Colors.white), label: '전자투표'),
-      const BottomNavigationBarItem(icon: Icon(Icons.person_outline, color: Colors.white), label: '방문차량'),
-      const BottomNavigationBarItem(icon: Icon(Icons.person_outline, color: Colors.white), label: '우리집'),
+      const BottomNavigationBarItem(icon: Icon(Icons.domain, color: Color.fromRGBO(50, 50, 50, 25)), label: 'Home'),
+      const BottomNavigationBarItem(icon: Icon(Icons.card_travel, color: Color.fromRGBO(50, 50, 50, 25)), label: 'Resident \nRounge'),
+      const BottomNavigationBarItem(icon: Icon(Icons.car_crash_sharp, color: Color.fromRGBO(50, 50, 50, 25)), label: 'Visit Car'),
+      const BottomNavigationBarItem(icon: Icon(Icons.people_alt_sharp, color: Color.fromRGBO(50, 50, 50, 25)), label: 'MyPage'),
     ];
     assert(_kTabPages.length == _kBottmonNavBarItems.length);
     final bottomNavBar = BottomNavigationBar(
-      backgroundColor: Colors.blueGrey,
+      unselectedFontSize: 11,
+      selectedFontSize: 13,
+      selectedItemColor: Color.fromRGBO(50, 50, 50, 25),
+      backgroundColor: Color.fromRGBO(225, 243, 255, 100),
       elevation: 0,
       items: _kBottmonNavBarItems,
       currentIndex: _currentTabIndex,

@@ -5,29 +5,27 @@ import 'package:flutter/material.dart';
 class ComponentComplainList extends StatelessWidget {
   const ComponentComplainList({super.key, required this.complainListItem, required this.callback});
 
-
   final ComplainListItem complainListItem;
   final VoidCallback callback;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: GestureDetector(
+    return GestureDetector(
         onTap: callback,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
               height: 50,
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: Color.fromRGBO(223, 223, 223, 87)))
-              ),
+              decoration: const BoxDecoration(
+                border: Border(
+                    bottom: BorderSide(color: Color.fromRGBO(223, 223, 223, 87)),
+              )),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     complainListItem.title,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontWeight: FontWeight.normal,
                       fontSize: 16,
                       letterSpacing: 1.0,
@@ -43,7 +41,6 @@ class ComponentComplainList extends StatelessWidget {
             )
           ],
         )
-      ),
     );
   }
 }

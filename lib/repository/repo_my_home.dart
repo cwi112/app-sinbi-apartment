@@ -6,12 +6,14 @@ import 'package:dio/dio.dart';
 
 class RepoMyHome {
   Future<MyInfoItemCommonResult> getMyInfo() async {
-    const String baseUrl = '$apiUri/resident/my-info/{residentId}';
+    const String baseUrl = '$apiUri/resident/my-info';
     String? token = await TokenLib.getToken();
+
     Dio dio = Dio();
+    dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
     final response = await dio.get(
-      baseUrl.replaceAll('{residentId}', token!),
+      baseUrl,
       options: Options(
         followRedirects: false,
         validateStatus: (status) => (status == 200)
@@ -21,12 +23,14 @@ class RepoMyHome {
   }
 
   Future<HouseMemberListResult> getHouseMember() async {
-    const String baseUrl = '$apiUri/house-member/family-detail/{residentId}';
+    const String baseUrl = '$apiUri/house-member/family-detail';
     String? token = await TokenLib.getToken();
+
     Dio dio = Dio();
+    dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
     final response = await dio.get(
-      baseUrl.replaceAll('{residentId}', token!),
+      baseUrl,
       options: Options(
         followRedirects: false,
         validateStatus: (status) => (status == 200)

@@ -127,7 +127,7 @@ class _ComponentMainTextState extends State<ComponentMainText> {
                 const SizedBox(height: 30),
                 Container(
                     margin: const EdgeInsets.fromLTRB(25, 0, 0, 0),
-                    child: const Text('우리아파트의 다양한 소식들을 \n놓치지 말고 확인하세요.',
+                    child: const Text('우리 아파트의 다양한 소식들을 \n놓치지 말고 확인하세요.',
                         style: TextStyle(
                           fontSize: 18,
                           letterSpacing: 1.2,

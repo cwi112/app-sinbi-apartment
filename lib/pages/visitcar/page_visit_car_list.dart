@@ -70,7 +70,7 @@ class _PageVisitCarListState extends State<PageVisitCarList> {
         children: [
           SizedBox(height: 10),
           Container(
-            margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
+            margin: const EdgeInsets.fromLTRB(20, 0, 10, 0),
             child: ComponentCountTitle(icon: Icons.car_crash_rounded, count: _totalItemCount, unitName: '건', itemName: '신청내역'),
           ),
           SizedBox(height: 20),

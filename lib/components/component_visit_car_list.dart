@@ -108,7 +108,7 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
         barrierDismissible: true,
         builder: (BuildContext context) {
           return CupertinoAlertDialog(
-            content: const Text('정말 삭제하시겠습니까?'),
+            content: const Text('정말 취소하시겠습니까?'),
             actions: [
               TextButton(
                   onPressed: () {

@@ -8,12 +8,14 @@ import 'package:dio/dio.dart';
 
 class RepoVisitCar {
   Future<VisitCarCommonResult> setVisitCar(VisitCarRequest request) async {
-    const String baseUrl = '$apiUri/visit-car/new/{residentId}';
+    const String baseUrl = '$apiUri/visit-car/new';
     String? token = await TokenLib.getToken();
+
     Dio dio = Dio();
-    
+    dio.options.headers['Authorization'] = 'Bearer ' + token!;
+
     final response = await dio.post(
-      baseUrl.replaceAll('{residentId}', token!),
+      baseUrl,
       data: request.toJson(),
       options: Options(
         followRedirects: false,
@@ -24,12 +26,14 @@ class RepoVisitCar {
   }
 
   Future<VisitCarListResult> getVisitCar() async {
-    const String baseUrl = '$apiUri/visit-car/all/{residentId}';
+    const String baseUrl = '$apiUri/visit-car/all';
     String? token = await TokenLib.getToken();
+
     Dio dio = Dio();
+    dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
     final response = await dio.get(
-        baseUrl.replaceAll('{residentId}', token!),
+        baseUrl,
         options: Options(
             followRedirects: false,
             validateStatus: (status) => (status == 200)

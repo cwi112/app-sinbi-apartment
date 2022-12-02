@@ -13,7 +13,7 @@ class ComponentTitleDesign extends StatelessWidget {
         children: [
           Text(
               title,
-            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 25, letterSpacing: 1.5),
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 25, letterSpacing: 1.5,fontFamily: 'cafe'),
           )
         ],
       ),

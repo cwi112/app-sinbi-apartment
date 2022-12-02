@@ -19,6 +19,7 @@ class PageLogin extends StatefulWidget {
 }
 
 class _PageLoginState extends State<PageLogin> {
+  bool obscurePassword = true;
   final _formKey = GlobalKey<FormBuilderState>();
   Pattern pattern = r'^[a-zA-Z]{1}[a-zA-Z0-9]{4,19}$';
 
@@ -90,6 +91,7 @@ class _PageLoginState extends State<PageLogin> {
                         ),
                         keyboardType: TextInputType.text,
                       )),
+                  SizedBox(height: 30),
                   Container(
                       margin: const EdgeInsets.fromLTRB(40, 0, 40, 0),
                       child: FormBuilderTextField(
@@ -98,18 +100,25 @@ class _PageLoginState extends State<PageLogin> {
                         const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
                         textAlign: TextAlign.center,
                         name: 'password',
-                        obscureText: true,
+                        obscureText: obscurePassword,
                         obscuringCharacter: '●',
                         validator: FormBuilderValidators.compose([
                           FormBuilderValidators.required(errorText: formErrorRequired),
                           FormBuilderValidators.minLength(8, errorText: formErrorMinLength(8)),
                           FormBuilderValidators.maxLength(20, errorText: formErrorMaxLength(20)),
                         ]),
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                             labelText: 'PASSWORD',
                             labelStyle: TextStyle(fontSize: 13),
                             hintText: '비밀번호를 입력해주세요',
-                            hintStyle: TextStyle(fontSize: 13)
+                            hintStyle: TextStyle(fontSize: 13),
+                            suffixIcon: IconButton(
+                              onPressed: () => setState(() => obscurePassword = !obscurePassword),
+                              icon: Icon(
+                                obscurePassword ? Icons.visibility : Icons.visibility_off,
+                                color: Colors.grey,
+                              )
+                          ),
                         ),
                         keyboardType: TextInputType.text,
                       )),

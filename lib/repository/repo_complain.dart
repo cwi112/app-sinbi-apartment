@@ -25,8 +25,11 @@ class RepoComplain {
     return ComplainRequestCommonResult.fromJson(response.data);
   }
 
-  Future<ComplainListResult> getList() async {
+  Future<ComplainListResult> getList({String title = '테'}) async {
     const String baseUrl = '$apiUri/complain/all';
+    Map<String, dynamic> params = {};
+    if (title != '') params['title'] = Uri.encodeFull(title);
+
     String? token = await TokenLib.getToken();
 
     Dio dio = Dio();
@@ -35,6 +38,7 @@ class RepoComplain {
 
     final response = await dio.get(
       baseUrl,
+      queryParameters: params,
       options: Options(
         followRedirects: false,
         validateStatus: (status) => (status == 200)

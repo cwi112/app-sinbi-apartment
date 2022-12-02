@@ -1,4 +1,3 @@
-import 'package:app_sinbi_apartment/pages/complain/page_complain.dart';
 import 'package:app_sinbi_apartment/pages/myhome/page_my_home.dart';
 import 'package:app_sinbi_apartment/pages/page_home.dart';
 import 'package:app_sinbi_apartment/pages/visitcar/page_visit_car.dart';
@@ -24,17 +23,18 @@ class _PageIndexState extends State<PageIndex> {
       const PageMyHome(),
     ];
     final _kBottmonNavBarItems = <BottomNavigationBarItem>[
-      const BottomNavigationBarItem(icon: Icon(Icons.domain, color: Color.fromRGBO(50, 50, 50, 25)), label: 'Home'),
-      const BottomNavigationBarItem(icon: Icon(Icons.card_travel, color: Color.fromRGBO(50, 50, 50, 25)), label: 'Resident \nRounge'),
-      const BottomNavigationBarItem(icon: Icon(Icons.car_crash_sharp, color: Color.fromRGBO(50, 50, 50, 25)), label: 'Visit Car'),
-      const BottomNavigationBarItem(icon: Icon(Icons.people_alt_sharp, color: Color.fromRGBO(50, 50, 50, 25)), label: 'MyPage'),
+      const BottomNavigationBarItem(icon: Icon(Icons.home_filled), label: '홈'),
+      const BottomNavigationBarItem(icon: Icon(Icons.card_travel), label: 'Rounge'),
+      const BottomNavigationBarItem(icon: Icon(Icons.local_taxi), label: '방문차량'),
+      const BottomNavigationBarItem(icon: Icon(Icons.people_alt_sharp), label: '내정보'),
     ];
     assert(_kTabPages.length == _kBottmonNavBarItems.length);
     final bottomNavBar = BottomNavigationBar(
       unselectedFontSize: 11,
       selectedFontSize: 13,
-      selectedItemColor: Color.fromRGBO(50, 50, 50, 25),
-      backgroundColor: Color.fromRGBO(225, 243, 255, 100),
+      selectedItemColor: Colors.white,
+      unselectedItemColor: Colors.grey,
+      backgroundColor: Colors.black,
       elevation: 0,
       items: _kBottmonNavBarItems,
       currentIndex: _currentTabIndex,

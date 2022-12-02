@@ -14,17 +14,17 @@ class RepoComplainComments {
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
     final response = await dio.get(
-      baseUrl.replaceAll('{complainId}', complainId.toString()),
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+        baseUrl.replaceAll('{complainId}', complainId.toString()),
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return ComplainCommentsListResult.fromJson(response.data);
   }
 
-  Future<ComplainRequestCommonResult> setComments(int complainId, ComplainCommentsRequest request) async {
-    const String baseUrl = '$apiUri/complain-comments/resident/complain/{complainId}';
+  Future<ComplainRequestCommonResult> setComments(
+      int complainId, ComplainCommentsRequest request) async {
+    const String baseUrl =
+        '$apiUri/complain-comments/resident/complain/{complainId}';
     String? token = await TokenLib.getToken();
 
     Dio dio = Dio();
@@ -35,9 +35,7 @@ class RepoComplainComments {
         data: request.toJson(),
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return ComplainRequestCommonResult.fromJson(response.data);
   }
 }

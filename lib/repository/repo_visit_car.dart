@@ -14,14 +14,11 @@ class RepoVisitCar {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.post(
-      baseUrl,
-      data: request.toJson(),
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+    final response = await dio.post(baseUrl,
+        data: request.toJson(),
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return VisitCarCommonResult.fromJson(response.data);
   }
 
@@ -32,13 +29,10 @@ class RepoVisitCar {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-        baseUrl,
+    final response = await dio.get(baseUrl,
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return VisitCarListResult.fromJson(response.data);
   }
 
@@ -52,9 +46,7 @@ class RepoVisitCar {
         baseUrl.replaceAll('{visitCarId}', visitCarId.toString()),
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return VisitCarDeleteResult.fromJson(response.data);
   }
 }

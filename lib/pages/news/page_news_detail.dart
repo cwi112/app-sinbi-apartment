@@ -15,6 +15,7 @@ import 'package:intl/intl.dart';
 
 class PageNewsDetail extends StatefulWidget {
   const PageNewsDetail({super.key, required this.newsId});
+
   final int newsId;
 
   @override
@@ -54,7 +55,6 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
       setState(() {
         _loadComments();
       });
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -63,7 +63,6 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
         title: '등록 실패',
         subTitle: '댓글 등록에 실패하였습니다.',
       ).call();
-
     });
   }
 
@@ -79,7 +78,6 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
         _listComments = res.list;
         _totalItemCount = res.totalItemCount;
       });
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -89,7 +87,6 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
         subTitle: '네트워크가 원활하지 않거나 \n 데이터가 없습니다.',
       ).call();
     });
-
   }
 
   Future<void> _loadDetail() async {
@@ -103,7 +100,6 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
       setState(() {
         _item = res.data;
       });
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -112,7 +108,6 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
         title: '불러오기 실패',
         subTitle: '네트워크가 원활하지 않거나 \n 데이터가 없습니다.',
       ).call();
-
     });
   }
 
@@ -121,10 +116,7 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
     return Scaffold(
       key: this._scaffoldKey,
       appBar: AppBar(
-        title: Text(
-          '상세정보 ',
-          style: TextStyle(color: Colors.black)
-        ),
+        title: Text('상세정보 ', style: TextStyle(color: Colors.black)),
         backgroundColor: Colors.white,
         centerTitle: true,
         automaticallyImplyLeading: true,
@@ -144,7 +136,11 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('${_item.title}', style: TextStyle(fontSize: 20, letterSpacing: 1.0, fontWeight: FontWeight.w600)),
+                    Text('${_item.title}',
+                        style: TextStyle(
+                            fontSize: 20,
+                            letterSpacing: 1.0,
+                            fontWeight: FontWeight.w600)),
                   ],
                 ),
               ),
@@ -152,7 +148,8 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
                 margin: EdgeInsets.fromLTRB(20, 5, 0, 0),
                 child: Row(
                   children: [
-                    Text('${_item.manageName}', style: TextStyle(color: Colors.grey))
+                    Text('${_item.manageName}',
+                        style: TextStyle(color: Colors.grey))
                   ],
                 ),
               ),
@@ -162,7 +159,8 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Text(dateFormat.format(_item.dateCreate), style: TextStyle(color: Colors.grey, fontSize: 12))
+                    Text(dateFormat.format(_item.dateCreate),
+                        style: TextStyle(color: Colors.grey, fontSize: 12))
                   ],
                 ),
               ),
@@ -184,15 +182,12 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
                 height: 35,
                 decoration: BoxDecoration(
                     border: Border(
-                        top: BorderSide(color : Colors.grey),
-                        bottom: BorderSide(color : Colors.grey)
-                    )
-                ),
+                        top: BorderSide(color: Colors.grey),
+                        bottom: BorderSide(color: Colors.grey))),
                 child: Row(
                   children: [
                     const Text('    댓글 '),
-                    Text(
-                        '${_totalItemCount}개',
+                    Text('${_totalItemCount}개',
                         style: TextStyle(color: Colors.green)),
                     SizedBox(width: 270),
                     TextButton(
@@ -226,9 +221,8 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
               shrinkWrap: true,
               itemCount: _listComments.length,
               itemBuilder: (_, index) => ComponentNewsDetailComments(
-                newsCommentsItem: _listComments[index],
-              )
-          ),
+                    newsCommentsItem: _listComments[index],
+                  )),
         ],
       ),
     );
@@ -261,17 +255,17 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
                           borderRadius: BorderRadius.circular(30)),
                       focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(30),
-                          borderSide: BorderSide(
-                              color: Colors.grey
-                          )
-                      ),
+                          borderSide: BorderSide(color: Colors.grey)),
                       //icon: Icon(Icons.telegram),
                       hintText: '댓글을 입력하세요...',
                     ),
                     validator: FormBuilderValidators.compose([
-                      FormBuilderValidators.required(errorText: formErrorRequired),
-                      FormBuilderValidators.minLength(1, errorText: formErrorMinLength(1)),
-                      FormBuilderValidators.maxLength(50, errorText: formErrorMaxLength(50)),
+                      FormBuilderValidators.required(
+                          errorText: formErrorRequired),
+                      FormBuilderValidators.minLength(1,
+                          errorText: formErrorMinLength(1)),
+                      FormBuilderValidators.maxLength(50,
+                          errorText: formErrorMaxLength(50)),
                     ]),
                   ),
                 ),
@@ -281,9 +275,7 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
                   alignment: Alignment.center,
                   child: IconButton(
                     icon: Icon(Icons.send_rounded),
-                    style: ElevatedButton.styleFrom(
-                        minimumSize: Size(0, 40)
-                    ),
+                    style: ElevatedButton.styleFrom(minimumSize: Size(0, 40)),
                     onPressed: () {
                       if (_formKey.currentState?.saveAndValidate() ?? false) {
                         NewsCommentsRequest request = NewsCommentsRequest(
@@ -296,8 +288,6 @@ class _PageNewsDetailState extends State<PageNewsDetail> {
                   ),
                 )
               ],
-            )
-        )
-    );
+            )));
   }
 }

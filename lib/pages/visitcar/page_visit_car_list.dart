@@ -11,7 +11,6 @@ import 'package:intl/intl.dart';
 class PageVisitCarList extends StatefulWidget {
   const PageVisitCarList({super.key});
 
-
   @override
   State<PageVisitCarList> createState() => _PageVisitCarListState();
 }
@@ -21,13 +20,11 @@ class _PageVisitCarListState extends State<PageVisitCarList> {
   List<VisitCarListItem> _list = [];
   int _totalItemCount = 0;
 
-
   @override
   void initState() {
     super.initState();
     _loadVisitCarList();
   }
-
 
   Future<void> _loadVisitCarList() async {
     BotToast.showCustomLoading(toastBuilder: (cancelFunc) {
@@ -41,8 +38,6 @@ class _PageVisitCarListState extends State<PageVisitCarList> {
         _list = res.list;
         _totalItemCount = res.totalItemCount;
       });
-
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -61,7 +56,10 @@ class _PageVisitCarListState extends State<PageVisitCarList> {
         automaticallyImplyLeading: true,
         iconTheme: const IconThemeData(color: Colors.black),
         centerTitle: true,
-        title: Text('신청내역', style: TextStyle(color: Colors.black),),
+        title: Text(
+          '신청내역',
+          style: TextStyle(color: Colors.black),
+        ),
         backgroundColor: Colors.white,
         elevation: 0,
       ),
@@ -71,7 +69,11 @@ class _PageVisitCarListState extends State<PageVisitCarList> {
           SizedBox(height: 10),
           Container(
             margin: const EdgeInsets.fromLTRB(20, 0, 10, 0),
-            child: ComponentCountTitle(icon: Icons.car_crash_rounded, count: _totalItemCount, unitName: '건', itemName: '신청내역'),
+            child: ComponentCountTitle(
+                icon: Icons.car_crash_rounded,
+                count: _totalItemCount,
+                unitName: '건',
+                itemName: '신청내역'),
           ),
           SizedBox(height: 20),
           _buildBody(),
@@ -83,14 +85,14 @@ class _PageVisitCarListState extends State<PageVisitCarList> {
 
   Widget _buildBody() {
     return Column(
-        children: [
-          ListView.builder(
+      children: [
+        ListView.builder(
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             itemCount: _list.length,
-            itemBuilder: (_, index) => ComponentVisitCarList(visitCarListItem: _list[index])
-          )
-        ],
+            itemBuilder: (_, index) =>
+                ComponentVisitCarList(visitCarListItem: _list[index]))
+      ],
     );
   }
 }

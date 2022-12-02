@@ -35,7 +35,6 @@ class _PageHomeState extends State<PageHome> {
       setState(() {
         _item = res.data;
       });
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -64,7 +63,10 @@ class _PageHomeState extends State<PageHome> {
               margin: const EdgeInsets.only(left: 10),
               child: Row(
                 children: [
-                  Text('\u{1f61a} 환영합니다 ${_item.name} 님', style: TextStyle(fontFamily: 'cafe'),),
+                  Text(
+                    '\u{1f61a} 환영합니다 ${_item.name} 님',
+                    style: TextStyle(fontFamily: 'cafe'),
+                  ),
                 ],
               ),
             ),

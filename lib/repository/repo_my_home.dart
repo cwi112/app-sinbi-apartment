@@ -14,13 +14,10 @@ class RepoMyHome {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-      baseUrl,
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+    final response = await dio.get(baseUrl,
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return MyInfoItemCommonResult.fromJson(response.data);
   }
 
@@ -31,13 +28,10 @@ class RepoMyHome {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-      baseUrl,
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+    final response = await dio.get(baseUrl,
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return HouseMemberListResult.fromJson(response.data);
   }
 
@@ -48,13 +42,10 @@ class RepoMyHome {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-        baseUrl,
+    final response = await dio.get(baseUrl,
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return MyCarListResult.fromJson(response.data);
   }
 
@@ -65,13 +56,10 @@ class RepoMyHome {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-        baseUrl,
+    final response = await dio.get(baseUrl,
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return AdminCostSingleResult.fromJson(response.data);
   }
 }

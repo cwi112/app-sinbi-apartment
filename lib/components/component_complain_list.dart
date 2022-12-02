@@ -3,7 +3,8 @@ import 'package:app_sinbi_apartment/model/complain/complain_list_item.dart';
 import 'package:flutter/material.dart';
 
 class ComponentComplainList extends StatelessWidget {
-  const ComponentComplainList({super.key, required this.complainListItem, required this.callback});
+  const ComponentComplainList(
+      {super.key, required this.complainListItem, required this.callback});
 
   final ComplainListItem complainListItem;
   final VoidCallback callback;
@@ -17,8 +18,8 @@ class ComponentComplainList extends StatelessWidget {
             Container(
               height: 50,
               decoration: const BoxDecoration(
-                border: Border(
-                    bottom: BorderSide(color: Color.fromRGBO(223, 223, 223, 87)),
+                  border: Border(
+                bottom: BorderSide(color: Color.fromRGBO(223, 223, 223, 87)),
               )),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -29,7 +30,6 @@ class ComponentComplainList extends StatelessWidget {
                       fontWeight: FontWeight.normal,
                       fontSize: 16,
                       letterSpacing: 1.0,
-
                     ),
                   ),
                   Text('${complainListItem.serviceState}')
@@ -40,7 +40,6 @@ class ComponentComplainList extends StatelessWidget {
               height: 8,
             )
           ],
-        )
-    );
+        ));
   }
 }

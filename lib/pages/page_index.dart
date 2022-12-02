@@ -3,7 +3,6 @@ import 'package:app_sinbi_apartment/pages/page_home.dart';
 import 'package:app_sinbi_apartment/pages/visitcar/page_visit_car.dart';
 import 'package:flutter/material.dart';
 
-
 class PageIndex extends StatefulWidget {
   const PageIndex({Key? key}) : super(key: key);
 
@@ -24,9 +23,12 @@ class _PageIndexState extends State<PageIndex> {
     ];
     final _kBottmonNavBarItems = <BottomNavigationBarItem>[
       const BottomNavigationBarItem(icon: Icon(Icons.home_filled), label: '홈'),
-      const BottomNavigationBarItem(icon: Icon(Icons.card_travel), label: 'Rounge'),
-      const BottomNavigationBarItem(icon: Icon(Icons.local_taxi), label: '방문차량'),
-      const BottomNavigationBarItem(icon: Icon(Icons.people_alt_sharp), label: '내정보'),
+      const BottomNavigationBarItem(
+          icon: Icon(Icons.card_travel), label: 'Rounge'),
+      const BottomNavigationBarItem(
+          icon: Icon(Icons.local_taxi), label: '방문차량'),
+      const BottomNavigationBarItem(
+          icon: Icon(Icons.people_alt_sharp), label: '내정보'),
     ];
     assert(_kTabPages.length == _kBottmonNavBarItems.length);
     final bottomNavBar = BottomNavigationBar(

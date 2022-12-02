@@ -37,7 +37,6 @@ class _PageVisitCarState extends State<PageVisitCar> {
       ).call();
 
       Navigator.pop(context, [true]);
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -57,36 +56,34 @@ class _PageVisitCarState extends State<PageVisitCar> {
           ComponentTitleDesign(title: '방문차량'),
           SizedBox(height: 100),
           ElevatedButton(
-              onPressed: () {
-                _showDialog();
-              },
-              child: Text('방문차량 신청'),
+            onPressed: () {
+              _showDialog();
+            },
+            child: Text('방문차량 신청'),
             style: ElevatedButton.styleFrom(
-              textStyle: const TextStyle(fontSize: 20),
-              minimumSize: Size(300, 60),
-              primary: const Color.fromRGBO(55, 77, 146, 57)
-            ),
+                textStyle: const TextStyle(fontSize: 20),
+                minimumSize: Size(300, 60),
+                primary: const Color.fromRGBO(55, 77, 146, 57)),
           ),
           const SizedBox(height: 50),
           ElevatedButton(
-              onPressed: () async {
-                await Navigator.push(context, MaterialPageRoute(builder: (context) => PageVisitCarList()));
-              },
-              child: Text('신청내역 확인'),
+            onPressed: () async {
+              await Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => PageVisitCarList()));
+            },
+            child: Text('신청내역 확인'),
             style: ElevatedButton.styleFrom(
-              textStyle: const TextStyle(fontSize: 20),
-              minimumSize: Size(300, 60),
-              primary: const Color.fromRGBO(55, 77, 146, 57)
-            ),
+                textStyle: const TextStyle(fontSize: 20),
+                minimumSize: Size(300, 60),
+                primary: const Color.fromRGBO(55, 77, 146, 57)),
           ),
           SizedBox(height: 50),
           Container(
             margin: EdgeInsets.fromLTRB(10, 0, 10, 0),
             height: 100,
             width: 300,
-            decoration: BoxDecoration(
-                border: Border.all(color: Colors.redAccent)
-            ),
+            decoration:
+                BoxDecoration(border: Border.all(color: Colors.redAccent)),
             child: Container(
               margin: EdgeInsets.fromLTRB(7, 10, 7, 10),
               child: Column(
@@ -94,19 +91,22 @@ class _PageVisitCarState extends State<PageVisitCar> {
                 children: [
                   Row(
                     children: [
-                      Text('등록되지 않은 차량은 입차 제한됩니다.',style: TextStyle(fontSize: 14)),
+                      Text('등록되지 않은 차량은 입차 제한됩니다.',
+                          style: TextStyle(fontSize: 14)),
                     ],
                   ),
                   SizedBox(height: 7),
                   Row(
                     children: [
-                      Text('방문 일자를 정확하게 기입해 주세요.',style: TextStyle(fontSize: 14)),
+                      Text('방문 일자를 정확하게 기입해 주세요.',
+                          style: TextStyle(fontSize: 14)),
                     ],
                   ),
                   SizedBox(height: 7),
                   Row(
                     children: [
-                      Text('기간 연장의 경우 경비실로 문의 바랍니다.',style: TextStyle(fontSize: 14)),
+                      Text('기간 연장의 경우 경비실로 문의 바랍니다.',
+                          style: TextStyle(fontSize: 14)),
                     ],
                   )
                 ],
@@ -118,6 +118,7 @@ class _PageVisitCarState extends State<PageVisitCar> {
       backgroundColor: const Color.fromRGBO(209, 240, 255, 100),
     );
   }
+
   void _showDialog() {
     showDialog(
         context: context,
@@ -128,63 +129,65 @@ class _PageVisitCarState extends State<PageVisitCar> {
             content: FormBuilder(
               key: _formKey,
               child: Container(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    FormBuilderTextField(
-                      textInputAction: TextInputAction.next,
-                      name: 'carNum',
-                      decoration: const InputDecoration(
-                          labelText: "차량번호",
-                        hintText: 'ex) 123가 1234'
-                      ),
-                      validator: FormBuilderValidators.compose([
-                        FormBuilderValidators.required(errorText: formErrorRequired),
-                        FormBuilderValidators.minLength(7, errorText: formErrorMinLength(2)),
-                        FormBuilderValidators.maxLength(8, errorText: formErrorMaxLength(20)),
-                      ]),
-                      keyboardType: TextInputType.text,
-                    ),
-                    FormBuilderDateTimePicker(
-                      textInputAction: TextInputAction.next,
-                      name: 'dateStart',
-                      format: DateFormat('yyyy-MM-dd'),
-                      inputType: InputType.date,
-                      decoration: InputDecoration(
-                        labelText: "시작일자",
-                        suffixIcon: IconButton(
-                          icon: const Icon(Icons.close),
-                          onPressed: () {
-                            _formKey.currentState!.fields['dateStart']?.didChange(null);
-                          },
-                        ),
-                      ),
-                      locale: const Locale.fromSubtags(languageCode: 'ko'),
-                      validator: FormBuilderValidators.compose(
-                          [FormBuilderValidators.required(errorText: formErrorRequired)]
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  FormBuilderTextField(
+                    textInputAction: TextInputAction.next,
+                    name: 'carNum',
+                    decoration: const InputDecoration(
+                        labelText: "차량번호", hintText: 'ex) 123가 1234'),
+                    validator: FormBuilderValidators.compose([
+                      FormBuilderValidators.required(
+                          errorText: formErrorRequired),
+                      FormBuilderValidators.minLength(7,
+                          errorText: formErrorMinLength(2)),
+                      FormBuilderValidators.maxLength(8,
+                          errorText: formErrorMaxLength(20)),
+                    ]),
+                    keyboardType: TextInputType.text,
+                  ),
+                  FormBuilderDateTimePicker(
+                    textInputAction: TextInputAction.next,
+                    name: 'dateStart',
+                    format: DateFormat('yyyy-MM-dd'),
+                    inputType: InputType.date,
+                    decoration: InputDecoration(
+                      labelText: "시작일자",
+                      suffixIcon: IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: () {
+                          _formKey.currentState!.fields['dateStart']
+                              ?.didChange(null);
+                        },
                       ),
                     ),
-                    FormBuilderDateTimePicker(
-                      textInputAction: TextInputAction.next,
-                      name: 'dateEnd',
-                      format: DateFormat('yyyy-MM-dd'),
-                      inputType: InputType.date,
-                      decoration: InputDecoration(
-                        labelText: "종료일자",
-                        suffixIcon: IconButton(
-                          icon: const Icon(Icons.close),
-                          onPressed: () {
-                            _formKey.currentState!.fields['dateEnd']?.didChange(null);
-                          },
-                        ),
-                      ),
-                      locale: const Locale.fromSubtags(languageCode: 'ko'),
-                      validator: FormBuilderValidators.compose(
-                          [FormBuilderValidators.required(errorText: formErrorRequired)]
+                    locale: const Locale.fromSubtags(languageCode: 'ko'),
+                    validator: FormBuilderValidators.compose([
+                      FormBuilderValidators.required(
+                          errorText: formErrorRequired)
+                    ]),
+                  ),
+                  FormBuilderDateTimePicker(
+                    textInputAction: TextInputAction.next,
+                    name: 'dateEnd',
+                    format: DateFormat('yyyy-MM-dd'),
+                    inputType: InputType.date,
+                    decoration: InputDecoration(
+                      labelText: "종료일자",
+                      suffixIcon: IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: () {
+                          _formKey.currentState!.fields['dateEnd']
+                              ?.didChange(null);
+                        },
                       ),
                     ),
-                  ]
-                ),
+                    locale: const Locale.fromSubtags(languageCode: 'ko'),
+                    validator: FormBuilderValidators.compose([
+                      FormBuilderValidators.required(
+                          errorText: formErrorRequired)
+                    ]),
+                  ),
+                ]),
               ),
             ),
             actions: [
@@ -192,25 +195,24 @@ class _PageVisitCarState extends State<PageVisitCar> {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: const Text('취소')
-              ),
+                  child: const Text('취소')),
               TextButton(
                   onPressed: () {
                     if (_formKey.currentState?.saveAndValidate() ?? false) {
                       VisitCarRequest request = VisitCarRequest(
                         _formKey.currentState!.fields['carNum']!.value,
-                        DateFormat('yyyy-MM-dd').format(_formKey.currentState!.fields['dateStart']!.value),
-                        DateFormat('yyyy-MM-dd').format(_formKey.currentState!.fields['dateEnd']!.value),
+                        DateFormat('yyyy-MM-dd').format(
+                            _formKey.currentState!.fields['dateStart']!.value),
+                        DateFormat('yyyy-MM-dd').format(
+                            _formKey.currentState!.fields['dateEnd']!.value),
                       );
 
                       _setVisitCar(request);
                     }
                   },
-                  child: const Text('확인')
-              ),
+                  child: const Text('확인')),
             ],
           );
-        }
-    );
+        });
   }
 }

@@ -61,9 +61,13 @@ class _PageNewsState extends State<PageNews> {
               margin: EdgeInsets.fromLTRB(10, 0, 0, 0),
               child: Row(
                 children: [
-                  Icon(Icons.info_outline_rounded, size: 12, color: Colors.blue),
+                  Icon(Icons.info_outline_rounded,
+                      size: 12, color: Colors.blue),
                   SizedBox(width: 5),
-                  Text('우리 아파트의 다양한 소식들을 놓치지 말고 확인하세요.', style: TextStyle(color: Colors.grey, fontSize: 12),),
+                  Text(
+                    '우리 아파트의 다양한 소식들을 놓치지 말고 확인하세요.',
+                    style: TextStyle(color: Colors.grey, fontSize: 12),
+                  ),
                 ],
               ),
             ),
@@ -78,20 +82,18 @@ class _PageNewsState extends State<PageNews> {
     return Column(
       children: [
         ListView.builder(
-          physics: NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          itemCount: _list.length,
-          itemBuilder: (_, index) => ComponentNewsList(
-            newsList: _list[index],
-            callback: () async {
-              await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => PageNewsDetail(
-                          newsId: _list[index].newsId)));
-            }
-          )
-        )
+            physics: NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemCount: _list.length,
+            itemBuilder: (_, index) => ComponentNewsList(
+                newsList: _list[index],
+                callback: () async {
+                  await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              PageNewsDetail(newsId: _list[index].newsId)));
+                }))
       ],
     );
   }

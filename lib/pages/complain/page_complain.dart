@@ -20,12 +20,12 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 class PageComplain extends StatefulWidget {
   const PageComplain({super.key});
 
-
   @override
   State<PageComplain> createState() => _PageComplainState();
 }
 
-class _PageComplainState extends State<PageComplain> with SingleTickerProviderStateMixin {
+class _PageComplainState extends State<PageComplain>
+    with SingleTickerProviderStateMixin {
   Icon _searchIcon = Icon(
     Icons.search,
   );
@@ -57,25 +57,26 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
       _totalItemCount = 0;
     }
 
-      await RepoComplain().getList(title: _title).then((res) {
-        BotToast.closeAllLoading();
+    await RepoComplain().getList(title: _title).then((res) {
+      BotToast.closeAllLoading();
 
-        setState(() {
-          _totalItemCount = res.totalItemCount;
-          _list = res.list;
-        });
-      }).catchError((err) {
-        BotToast.closeAllLoading();
-
-        ComponentNotification(
-          success: false,
-          title: '불러오기 실패',
-          subTitle: '네트워크가 원활하지 않거나 \n 데이터가 없습니다.',
-        ).call();
+      setState(() {
+        _totalItemCount = res.totalItemCount;
+        _list = res.list;
       });
+    }).catchError((err) {
+      BotToast.closeAllLoading();
+
+      ComponentNotification(
+        success: false,
+        title: '불러오기 실패',
+        subTitle: '네트워크가 원활하지 않거나 \n 데이터가 없습니다.',
+      ).call();
+    });
 
     if (reFresh) {
-      _scrollController.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+      _scrollController.animateTo(0,
+          duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
       // 어디에위치? , 1000milliseconds 가 1초 , 모션
     }
   }
@@ -166,7 +167,6 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
       } else {
         this._searchIcon = Icon(
           Icons.search,
-
         );
         isSearchClicked = false;
         _filter.clear();
@@ -191,7 +191,6 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
           shape: CircleBorder(),
           child: _searchIcon,
         ),
-
       ],
       expandedHeight: 300,
       floating: false,
@@ -199,45 +198,48 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
       flexibleSpace: FlexibleSpaceBar(
           titlePadding: EdgeInsets.only(bottom: 15),
           centerTitle: true,
-          title:isSearchClicked ? Container(
-            padding: EdgeInsets.only(bottom: 2),
-            constraints:
-            BoxConstraints(minHeight: 30, maxHeight: 30),
-            width: 200,
-            child: FormBuilder(
-              key: _formKey,
-              child: Container(
-                color: Colors.grey,
-                margin: EdgeInsets.fromLTRB(10, 0, 30, 0),
-                child: FormBuilderTextField(
-                  name: 'title',
-                  initialValue: _title,
-                  keyboardType: TextInputType.text,
-                  decoration: InputDecoration(
-                    hintText: 'Search...',
-                    hintStyle: TextStyle(color: Colors.black),
-                    suffixIcon: IconButton(
-                        onPressed: () {
-                          setState(() {
-                            _title = _formKey.currentState!.fields['title']!.value;
-                          });
-                          _loadList();
-                        },
-                        icon: Icon(
-                          Icons.search,
-                          color: Colors.white,
-                        )
+          title: isSearchClicked
+              ? Container(
+                  padding: EdgeInsets.only(bottom: 2),
+                  constraints: BoxConstraints(minHeight: 30, maxHeight: 30),
+                  width: 200,
+                  child: FormBuilder(
+                    key: _formKey,
+                    child: Container(
+                      color: Colors.grey,
+                      margin: EdgeInsets.fromLTRB(10, 0, 30, 0),
+                      child: FormBuilderTextField(
+                        name: 'title',
+                        initialValue: _title,
+                        keyboardType: TextInputType.text,
+                        decoration: InputDecoration(
+                          hintText: 'Search...',
+                          hintStyle: TextStyle(color: Colors.black),
+                          suffixIcon: IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  _title = _formKey
+                                      .currentState!.fields['title']!.value;
+                                });
+                                _loadList();
+                              },
+                              icon: Icon(
+                                Icons.search,
+                                color: Colors.white,
+                              )),
+                        ),
+                      ),
                     ),
                   ),
+                )
+              : Text(
+                  "민원창구",
+                  style: TextStyle(color: Colors.black),
                 ),
-              ),
-            ),
-          ) : Text(
-              "민원창구", style: TextStyle(color: Colors.black),
-          ),
-
-          background: Image.asset("assets/xi.jpg", fit: BoxFit.cover,)
-      ),
+          background: Image.asset(
+            "assets/xi.jpg",
+            fit: BoxFit.cover,
+          )),
     );
   }
 
@@ -246,28 +248,32 @@ class _PageComplainState extends State<PageComplain> with SingleTickerProviderSt
       child: Column(
         children: [
           Container(
-            child: ComponentCountTitle(icon: Icons.account_box, count: _totalItemCount, unitName: '건', itemName: '민원'),
+            child: ComponentCountTitle(
+                icon: Icons.account_box,
+                count: _totalItemCount,
+                unitName: '건',
+                itemName: '민원'),
           ),
           ListView.builder(
-                  controller: _scrollController,
-                  physics: NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  itemCount: _list.length,
-                  itemBuilder: (_, index) => ComponentComplainList(
-                      complainListItem: _list[index],
-                      callback: () async {
-                        await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => PageComplainDetail(
-                                    complainId: _list[index].complainId)));
-                      })),
+              controller: _scrollController,
+              physics: NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: _list.length,
+              itemBuilder: (_, index) => ComponentComplainList(
+                  complainListItem: _list[index],
+                  callback: () async {
+                    await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => PageComplainDetail(
+                                complainId: _list[index].complainId)));
+                  })),
         ],
       ),
     );
   }
-
 }
+
 // class SampleHeaderDelegate extends SliverPersistentHeaderDelegate {
 //   SampleHeaderDelegate({required this.widget});
 //
@@ -358,5 +364,3 @@ class TabBarDelegate extends SliverPersistentHeaderDelegate {
     return false;
   }
 }
-
-

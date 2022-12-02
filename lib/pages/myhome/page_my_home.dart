@@ -30,7 +30,6 @@ class _PageMyHomeState extends State<PageMyHome> {
     return strToday;
   }
 
-
   List<MyCarList> _listCar = [];
   List<HouseMemberNameList> _list = [];
   AdminCostItem _adminCostItem = AdminCostItem(0, 0);
@@ -62,7 +61,6 @@ class _PageMyHomeState extends State<PageMyHome> {
       setState(() {
         _listCar = res.list;
       });
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -85,7 +83,6 @@ class _PageMyHomeState extends State<PageMyHome> {
       setState(() {
         _list = res.list;
       });
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -108,7 +105,6 @@ class _PageMyHomeState extends State<PageMyHome> {
       setState(() {
         _infoItem = res.data;
       });
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -131,7 +127,6 @@ class _PageMyHomeState extends State<PageMyHome> {
       setState(() {
         _adminCostItem = res.data;
       });
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -148,98 +143,101 @@ class _PageMyHomeState extends State<PageMyHome> {
     return Scaffold(
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
-        child: Column(
+        child: Column(children: [
+          ComponentTitleDesign(title: '그랑시티자이'),
+          ComponentSubtitleDesign(title: '내 정보'),
+          _buildInfo(),
+          ComponentSubtitleDesign(title: '우리집 차량 정보'),
+          _buildMyCar(),
+          ComponentSubtitleDesign(title: '관리비'),
+          _buildAdminCost(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-                  ComponentTitleDesign(title: '그랑시티자이'),
-                  ComponentSubtitleDesign(title: '내 정보'),
-                  _buildInfo(),
-                  ComponentSubtitleDesign(title: '우리집 차량 정보'),
-                  _buildMyCar(),
-                  ComponentSubtitleDesign(title: '관리비'),
-                  _buildAdminCost(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      TextButton(
-                        onPressed: () {
-                          _showDialog();
-                        },
-                        child: const Text(
-                            '로그아웃',
-                            style: TextStyle(
-                                color: Colors.grey,
-                                decoration: TextDecoration.underline,
-                                decorationStyle: TextDecorationStyle.solid,
-                                decorationThickness: 5)
-                        ),
-                      ),
-                    ],
-                  ),
-            ]
-        ),
+              TextButton(
+                onPressed: () {
+                  _showDialog();
+                },
+                child: const Text('로그아웃',
+                    style: TextStyle(
+                        color: Colors.grey,
+                        decoration: TextDecoration.underline,
+                        decorationStyle: TextDecorationStyle.solid,
+                        decorationThickness: 5)),
+              ),
+            ],
+          ),
+        ]),
       ),
       backgroundColor: Colors.white,
     );
   }
+
   Widget _buildInfo() {
     return Container(
       margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
       //width: 300,
       height: 150,
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey),
-        borderRadius: BorderRadius.circular(15)
-      ),
+          border: Border.all(color: Colors.grey),
+          borderRadius: BorderRadius.circular(15)),
       child: Container(
         margin: EdgeInsets.fromLTRB(10, 0, 10, 0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                children: [
-                  Text('세대주 : ${_infoItem.residentName}', style: TextStyle(fontSize: 16, letterSpacing: 1.2)),
-                ],
-              ),
-              const SizedBox(height: 5),
-              Row(
-                children: [
-                  const Text('세대원 : ', style: TextStyle(fontSize: 16, letterSpacing: 1.2)),
-                  for (int i = 0; i < _list.length; i ++)
-                    Text('${_list[i].houseMemberName} ', style: TextStyle(fontSize: 16, letterSpacing: 1.2))
-                ],
-              ),
-              const SizedBox(height: 5),
-              Row(
-                children: [
-                  Text('연락처 : ${_infoItem.phone}', style: TextStyle(fontSize: 16, letterSpacing: 1.2)),
-                ],
-              ),
-              const SizedBox(height: 5),
-              Row(
-                  children: [
-                    Container(child: Text('주소 : ', style: TextStyle(fontSize: 16, letterSpacing: 1.2))),
-                    Container(
-                      width: 300,
-                      child: Text(_infoItem.addressFullName, style: TextStyle(fontSize: 16, letterSpacing: 1.2)),
-                    )
-
-                  ],
-                ),
-            ],
+          children: [
+            Row(
+              children: [
+                Text('세대주 : ${_infoItem.residentName}',
+                    style: TextStyle(fontSize: 16, letterSpacing: 1.2)),
+              ],
+            ),
+            const SizedBox(height: 5),
+            Row(
+              children: [
+                const Text('세대원 : ',
+                    style: TextStyle(fontSize: 16, letterSpacing: 1.2)),
+                for (int i = 0; i < _list.length; i++)
+                  Text('${_list[i].houseMemberName} ',
+                      style: TextStyle(fontSize: 16, letterSpacing: 1.2))
+              ],
+            ),
+            const SizedBox(height: 5),
+            Row(
+              children: [
+                Text('연락처 : ${_infoItem.phone}',
+                    style: TextStyle(fontSize: 16, letterSpacing: 1.2)),
+              ],
+            ),
+            const SizedBox(height: 5),
+            Row(
+              children: [
+                Container(
+                    child: Text('주소 : ',
+                        style: TextStyle(fontSize: 16, letterSpacing: 1.2))),
+                Container(
+                  width: 300,
+                  child: Text(_infoItem.addressFullName,
+                      style: TextStyle(fontSize: 16, letterSpacing: 1.2)),
+                )
+              ],
+            ),
+          ],
         ),
       ),
     );
   }
+
   Widget _buildMyCar() {
     return ListView.builder(
-          physics: NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          itemCount: _listCar.length,
-          itemBuilder: (_, index) => ComponentMyCarList(
-            myCarList: _listCar[index],
-           )
-    );
+        physics: NeverScrollableScrollPhysics(),
+        shrinkWrap: true,
+        itemCount: _listCar.length,
+        itemBuilder: (_, index) => ComponentMyCarList(
+              myCarList: _listCar[index],
+            ));
   }
+
   Widget _buildAdminCost() {
     return Container(
       margin: const EdgeInsets.fromLTRB(20, 20, 20, 0),
@@ -247,8 +245,7 @@ class _PageMyHomeState extends State<PageMyHome> {
       height: 150,
       decoration: BoxDecoration(
           border: Border.all(color: Colors.grey),
-          borderRadius: BorderRadius.circular(15)
-      ),
+          borderRadius: BorderRadius.circular(15)),
       child: Container(
         margin: EdgeInsets.fromLTRB(10, 0, 10, 0),
         child: Row(
@@ -258,7 +255,8 @@ class _PageMyHomeState extends State<PageMyHome> {
               children: [
                 Row(
                   children: [
-                    Text('${getToday()}월 관리비 고지서', style: TextStyle(fontSize: 18, letterSpacing: 1.2)),
+                    Text('${getToday()}월 관리비 고지서',
+                        style: TextStyle(fontSize: 18, letterSpacing: 1.2)),
                   ],
                 ),
                 const SizedBox(height: 30),
@@ -269,9 +267,7 @@ class _PageMyHomeState extends State<PageMyHome> {
                         style: TextStyle(
                             fontSize: 28,
                             letterSpacing: 1.2,
-                            fontWeight: FontWeight.w700
-                        )
-                    ),
+                            fontWeight: FontWeight.w700)),
                   ],
                 ),
               ],
@@ -287,6 +283,7 @@ class _PageMyHomeState extends State<PageMyHome> {
       ),
     );
   }
+
   void _showDialog() {
     showDialog(
         context: context,
@@ -299,18 +296,14 @@ class _PageMyHomeState extends State<PageMyHome> {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: const Text('취소')
-              ),
+                  child: const Text('취소')),
               TextButton(
                   onPressed: () {
                     _logout(context);
                   },
-
-                  child: const Text('확인')
-              ),
+                  child: const Text('확인')),
             ],
           );
-        }
-    );
+        });
   }
 }

@@ -17,13 +17,12 @@ class RepoNewsComments {
         baseUrl.replaceAll('{newsId}', newsId.toString()),
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return NewsCommentsListResult.fromJson(response.data);
   }
 
-  Future<NewsRequestCommonResult> setComments(int newsId, NewsCommentsRequest request) async {
+  Future<NewsRequestCommonResult> setComments(
+      int newsId, NewsCommentsRequest request) async {
     const String baseUrl = '$apiUri/news-comments/resident/news/{newsId}';
     String? token = await TokenLib.getToken();
 
@@ -35,9 +34,7 @@ class RepoNewsComments {
         data: request.toJson(),
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return NewsRequestCommonResult.fromJson(response.data);
   }
 }

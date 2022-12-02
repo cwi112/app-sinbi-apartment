@@ -56,7 +56,11 @@ class _PageTabViewOngoingState extends State<PageTabViewOngoing> {
       child: Column(
         children: [
           Container(
-            child: ComponentCountTitle(icon: Icons.account_box, count: _totalItemCount, unitName: '건', itemName: '민원'),
+            child: ComponentCountTitle(
+                icon: Icons.account_box,
+                count: _totalItemCount,
+                unitName: '건',
+                itemName: '민원'),
           ),
           ListView.builder(
               physics: NeverScrollableScrollPhysics(),
@@ -65,10 +69,12 @@ class _PageTabViewOngoingState extends State<PageTabViewOngoing> {
               itemBuilder: (_, index) => ComponentComplainList(
                   complainListItem: _list[index],
                   callback: () async {
-                    await Navigator.push(context, MaterialPageRoute(builder: (context) => PageComplainDetail(complainId: _list[index].complainId)));
-                  }
-              )
-          )
+                    await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => PageComplainDetail(
+                                complainId: _list[index].complainId)));
+                  }))
         ],
       ),
     );

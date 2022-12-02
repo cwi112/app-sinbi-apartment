@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 class ComponentMyInfoList extends StatelessWidget {
   ComponentMyInfoList({super.key, required this.houseMemberNameList});
+
   final HouseMemberNameList houseMemberNameList;
 
   @override
@@ -11,13 +12,9 @@ class ComponentMyInfoList extends StatelessWidget {
     return Container(
       margin: EdgeInsets.fromLTRB(20, 20, 0, 0),
       height: 100,
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey)
-      ),
+      decoration: BoxDecoration(border: Border.all(color: Colors.grey)),
       child: Row(
-        children: [
-              Text('세대원 : ${houseMemberNameList.houseMemberName}')
-        ],
+        children: [Text('세대원 : ${houseMemberNameList.houseMemberName}')],
       ),
     );
   }

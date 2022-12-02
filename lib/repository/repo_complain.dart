@@ -14,14 +14,11 @@ class RepoComplain {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.post(
-      baseUrl,
-      data: request.toJson(),
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+    final response = await dio.post(baseUrl,
+        data: request.toJson(),
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return ComplainRequestCommonResult.fromJson(response.data);
   }
 
@@ -35,15 +32,11 @@ class RepoComplain {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-
-    final response = await dio.get(
-      baseUrl,
-      queryParameters: params,
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+    final response = await dio.get(baseUrl,
+        queryParameters: params,
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return ComplainListResult.fromJson(response.data);
   }
 
@@ -54,13 +47,10 @@ class RepoComplain {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-        baseUrl,
+    final response = await dio.get(baseUrl,
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return ComplainListResult.fromJson(response.data);
   }
 
@@ -71,13 +61,10 @@ class RepoComplain {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-        baseUrl,
+    final response = await dio.get(baseUrl,
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return ComplainListResult.fromJson(response.data);
   }
 
@@ -88,13 +75,10 @@ class RepoComplain {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-        baseUrl,
+    final response = await dio.get(baseUrl,
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return ComplainListResult.fromJson(response.data);
   }
 
@@ -106,12 +90,10 @@ class RepoComplain {
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
     final response = await dio.get(
-      baseUrl.replaceAll('{complainId}', complainId.toString()),
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+        baseUrl.replaceAll('{complainId}', complainId.toString()),
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return ComplainDetailCommonResult.fromJson(response.data);
   }
 }

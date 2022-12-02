@@ -11,13 +11,10 @@ class RepoMainHome {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-      baseUrl,
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+    final response = await dio.get(baseUrl,
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return ResidentNameSingleResult.fromJson(response.data);
   }
 }

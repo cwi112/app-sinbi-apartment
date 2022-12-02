@@ -13,7 +13,8 @@ class ComponentNotification {
   final String title;
   final String subTitle;
 
-  ComponentNotification({required this.success, required this.title, required this.subTitle});
+  ComponentNotification(
+      {required this.success, required this.title, required this.subTitle});
 
   // 성공했을 때 컬러와 실패했을 때 컬러 구분
   Color _getColor() {
@@ -54,7 +55,9 @@ class ComponentNotification {
             ),
             textAlign: TextAlign.start,
           ),
-          const SizedBox(height: 15,)
+          const SizedBox(
+            height: 15,
+          )
         ],
       ),
       subtitle: (_) => Column(
@@ -76,5 +79,4 @@ class ComponentNotification {
       borderRadius: 2,
     );
   }
-
 }

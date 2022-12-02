@@ -8,9 +8,8 @@ import 'package:intl/intl.dart';
 
 class ComponentVisitCarList extends StatefulWidget {
   ComponentVisitCarList({super.key, required this.visitCarListItem});
+
   VisitCarListItem visitCarListItem;
-
-
 
   @override
   State<ComponentVisitCarList> createState() => _ComponentVisitCarListState();
@@ -20,7 +19,9 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
   final DateFormat dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
 
   Future<void> _delVisitCar(int visitCarId) async {
-    await RepoVisitCar().delVisitCar(widget.visitCarListItem.visitCarId).then((res) {
+    await RepoVisitCar()
+        .delVisitCar(widget.visitCarListItem.visitCarId)
+        .then((res) {
       BotToast.closeAllLoading();
 
       ComponentNotification(
@@ -30,8 +31,6 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
       ).call();
       Navigator.pop(context);
       Navigator.pop(context, [true]);
-
-
     }).catchError((err) {
       BotToast.closeAllLoading();
 
@@ -40,7 +39,6 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
         title: '삭제 실패',
         subTitle: '삭제에 실패하였습니다. 다시 한번 시도해주세요',
       ).call();
-
     });
   }
 
@@ -50,8 +48,8 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
       child: Container(
         height: 80,
         decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: Color.fromRGBO(223, 223, 223, 87)))
-        ),
+            border: Border(
+                bottom: BorderSide(color: Color.fromRGBO(223, 223, 223, 87)))),
         margin: const EdgeInsets.fromLTRB(10, 0, 10, 0),
         //padding: const EdgeInsets.all(30),
         child: Column(
@@ -73,13 +71,15 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
                   const SizedBox(width: 10),
                   Text('(${widget.visitCarListItem.approvalState})'),
                   const SizedBox(width: 150),
-                  if(widget.visitCarListItem.approvalState == '처리전')
+                  if (widget.visitCarListItem.approvalState == '처리전')
                     TextButton(
                         onPressed: () {
                           _showDialog();
                         },
-                        child: Text('취소하기', style: TextStyle(color: Colors.red),)
-                    )
+                        child: Text(
+                          '취소하기',
+                          style: TextStyle(color: Colors.red),
+                        ))
                 ],
               ),
             ),
@@ -89,11 +89,7 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
               child: Row(
                 children: [
                   Text(dateFormat.format(widget.visitCarListItem.dateCreate),
-                      style: const TextStyle(
-                          color: Colors.grey,
-                          fontSize: 12
-                      )
-                  )
+                      style: const TextStyle(color: Colors.grey, fontSize: 12))
                 ],
               ),
             ),
@@ -102,6 +98,7 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
       ),
     );
   }
+
   void _showDialog() {
     showDialog(
         context: context,
@@ -114,18 +111,14 @@ class _ComponentVisitCarListState extends State<ComponentVisitCarList> {
                   onPressed: () {
                     Navigator.pop(context);
                   },
-                  child: const Text('취소')
-              ),
+                  child: const Text('취소')),
               TextButton(
                   onPressed: () {
                     _delVisitCar(widget.visitCarListItem.visitCarId);
                   },
-
-                  child: const Text('확인')
-              ),
+                  child: const Text('확인')),
             ],
           );
-        }
-    );
+        });
   }
 }

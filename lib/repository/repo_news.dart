@@ -12,13 +12,10 @@ class RepoNews {
     Dio dio = Dio();
     dio.options.headers['Authorization'] = 'Bearer ' + token!;
 
-    final response = await dio.get(
-      baseUrl,
-      options: Options(
-        followRedirects: false,
-        validateStatus: (status) => (status == 200)
-      )
-    );
+    final response = await dio.get(baseUrl,
+        options: Options(
+            followRedirects: false,
+            validateStatus: (status) => (status == 200)));
     return NewsListResult.fromJson(response.data);
   }
 
@@ -33,9 +30,7 @@ class RepoNews {
         baseUrl.replaceAll('{newsId}', newsId.toString()),
         options: Options(
             followRedirects: false,
-            validateStatus: (status) => (status == 200)
-        )
-    );
+            validateStatus: (status) => (status == 200)));
     return NewsDetailCommonResult.fromJson(response.data);
   }
 }

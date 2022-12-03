@@ -1,4 +1,3 @@
-import 'package:app_sinbi_apartment/config/config_color.dart';
 import 'package:app_sinbi_apartment/model/complain/complain_comments_item.dart';
 import 'package:flutter/material.dart';
 

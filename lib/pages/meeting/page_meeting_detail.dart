@@ -1,9 +1,16 @@
 import 'package:app_sinbi_apartment/components/component_cupertino.dart';
+import 'package:app_sinbi_apartment/components/component_meeting_comments.dart';
 import 'package:app_sinbi_apartment/components/component_notification.dart';
+import 'package:app_sinbi_apartment/config/config_form_validator.dart';
+import 'package:app_sinbi_apartment/model/meeting/meeting_comments_list_item.dart';
+import 'package:app_sinbi_apartment/model/meeting/meeting_comments_request.dart';
 import 'package:app_sinbi_apartment/model/meeting/meeting_detail_item.dart';
 import 'package:app_sinbi_apartment/repository/repo_meeting.dart';
+import 'package:app_sinbi_apartment/repository/repo_meeting_comments.dart';
 import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_form_builder/flutter_form_builder.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:intl/intl.dart';
 
 class PageMeetingDetail extends StatefulWidget {
@@ -18,12 +25,72 @@ class _PageMeetingDetailState extends State<PageMeetingDetail> {
   MeetingDetailItem _detailItem = MeetingDetailItem(0, '', '', '', DateTime.now());
   final DateFormat dateFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  final _formKey = GlobalKey<FormBuilderState>();
+  int _totalItemCount = 0;
+  List<MeetingCommentsListItem> _listComments = [];
 
   @override
   void initState() {
     super.initState();
     _loadDetail();
+    _loadComments();
   }
+
+  Future<void> _setComments(MeetingCommentsRequest request) async {
+    BotToast.showCustomLoading(toastBuilder: (cancelFunc) {
+      return ComponentCupertino(cancelFunc: cancelFunc);
+    });
+
+    await RepoMeetingComments()
+        .setComments(widget.meetingId, request)
+        .then((res) {
+      BotToast.closeAllLoading();
+
+      ComponentNotification(
+        success: true,
+        title: '댓글이 등록되었습니다.',
+        subTitle: res.msg, // 백엔드에서 반환받은 메세지 넣기
+      ).call();
+
+      Navigator.pop(context);
+      setState(() {
+        _loadComments();
+      });
+
+    }).catchError((err) {
+      BotToast.closeAllLoading();
+
+      ComponentNotification(
+        success: false,
+        title: '등록 실패',
+        subTitle: '댓글 등록에 실패하였습니다.',
+      ).call();
+    });
+  }
+
+  Future<void> _loadComments() async {
+    BotToast.showCustomLoading(toastBuilder: (cancelFunc) {
+      return ComponentCupertino(cancelFunc: cancelFunc);
+    });
+
+    await RepoMeetingComments().getComments(widget.meetingId).then((res) {
+      BotToast.closeAllLoading();
+
+      setState(() {
+        _listComments = res.list;
+        _totalItemCount = res.totalItemCount;
+      });
+    }).catchError((err) {
+      BotToast.closeAllLoading();
+
+      ComponentNotification(
+        success: false,
+        title: '불러오기 실패',
+        subTitle: '네트워크가 원활하지 않거나 \n 데이터가 없습니다.',
+      ).call();
+    });
+  }
+
   Future<void> _loadDetail() async {
     BotToast.showCustomLoading(toastBuilder: (cancelFunc) {
       return ComponentCupertino(cancelFunc: cancelFunc);
@@ -122,26 +189,108 @@ class _PageMeetingDetailState extends State<PageMeetingDetail> {
                 child: Row(
                   children: [
                     const Text('    댓글 '),
-                    // Text('${_totalItemCount}개',
-                    //     style: TextStyle(color: Colors.green)),
+                    Text('${_totalItemCount}개',
+                        style: TextStyle(color: Colors.green)),
                     SizedBox(width: 270),
-                    // TextButton(
-                    //   onPressed: () => this
-                    //       ._scaffoldKey
-                    //       .currentState
-                    //       ?.showBottomSheet((ctx) => _buildBottomSheet(ctx)),
-                    //   child: const Text('댓글쓰기'),
-                    // ),
+                    TextButton(
+                      onPressed: () => this
+                          ._scaffoldKey
+                          .currentState
+                          ?.showBottomSheet((ctx) => _buildBottomSheet(ctx)),
+                      child: const Text('댓글쓰기'),
+                    ),
                   ],
                 ),
               ),
               const SizedBox(height: 5),
-              //_buildBody(),
+              _buildBody(),
             ],
           ),
         ),
       ),
       backgroundColor: Colors.white,
     );
+  }
+
+  Widget _buildBody() {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          // for (int i = 0; i < _listComments.length; i++)
+          //   Text('${_listComments[i].content}')
+          ListView.builder(
+              physics: NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemCount: _listComments.length,
+              itemBuilder: (_, index) => ComponentMeetingComments(
+                meetingCommentsListItem: _listComments[index],
+              )),
+        ],
+      ),
+    );
+  }
+
+  Container _buildBottomSheet(BuildContext context) {
+    return Container(
+        height: 60,
+        padding: const EdgeInsets.all(8.0),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.white, width: 2.0),
+          borderRadius: BorderRadius.circular(8.0),
+        ),
+        child: FormBuilder(
+            key: _formKey,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: Row(
+              children: [
+                Container(
+                  width: 300,
+                  height: 40,
+                  child: FormBuilderTextField(
+                    minLines: 1,
+                    maxLines: 2,
+                    name: 'content',
+                    keyboardType: TextInputType.text,
+                    decoration: InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(horizontal: 20),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(30)),
+                      focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(30),
+                          borderSide: BorderSide(color: Colors.grey)),
+                      //icon: Icon(Icons.telegram),
+                      hintText: '댓글을 입력하세요...',
+                    ),
+                    validator: FormBuilderValidators.compose([
+                      FormBuilderValidators.required(
+                          errorText: formErrorRequired),
+                      FormBuilderValidators.minLength(1,
+                          errorText: formErrorMinLength(1)),
+                      FormBuilderValidators.maxLength(50,
+                          errorText: formErrorMaxLength(50)),
+                    ]),
+                  ),
+                ),
+                SizedBox(width: 30),
+                Container(
+                  width: 60,
+                  alignment: Alignment.center,
+                  child: IconButton(
+                    icon: Icon(Icons.send_rounded),
+                    style: ElevatedButton.styleFrom(minimumSize: Size(0, 40)),
+                    onPressed: () {
+                      if (_formKey.currentState?.saveAndValidate() ?? false) {
+                        MeetingCommentsRequest request =
+                        MeetingCommentsRequest(
+                          _formKey.currentState!.fields['content']!.value,
+                        );
+
+                        _setComments(request);
+                      }
+                    },
+                  ),
+                )
+              ],
+            )));
   }
 }

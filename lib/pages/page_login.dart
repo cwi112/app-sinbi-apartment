@@ -64,7 +64,7 @@ class _PageLoginState extends State<PageLogin> {
           ComponentTitleDesign(title: '로그인'),
           FormBuilder(
               key: _formKey,
-              autovalidateMode: AutovalidateMode.onUserInteraction,
+              autovalidateMode: AutovalidateMode.disabled,
               child: Column(
                 children: [
                   SizedBox(height: 50),
@@ -125,7 +125,9 @@ class _PageLoginState extends State<PageLogin> {
                                     ? Icons.visibility
                                     : Icons.visibility_off,
                                 color: Colors.grey,
+                                size: 20,
                               )),
+                          prefix: Padding(padding: EdgeInsets.only(left: 50))
                         ),
                         keyboardType: TextInputType.text,
                       )),

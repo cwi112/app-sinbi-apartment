@@ -1,3 +1,4 @@
+import 'package:app_sinbi_apartment/pages/meeting/page_meeting_category.dart';
 import 'package:app_sinbi_apartment/pages/myhome/page_my_home.dart';
 import 'package:app_sinbi_apartment/pages/page_home.dart';
 import 'package:app_sinbi_apartment/pages/visitcar/page_visit_car.dart';
@@ -17,7 +18,7 @@ class _PageIndexState extends State<PageIndex> {
   Widget build(BuildContext context) {
     final _kTabPages = <Widget>[
       const PageHome(),
-      const Text('asd'),
+      const PageMeetingCategory(),
       const PageVisitCar(),
       const PageMyHome(),
     ];

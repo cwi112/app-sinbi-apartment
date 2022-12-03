@@ -1,6 +1,5 @@
 import 'package:app_sinbi_apartment/components/component_cupertino.dart';
 import 'package:app_sinbi_apartment/components/component_my_car_list.dart';
-import 'package:app_sinbi_apartment/components/component_my_info_list.dart';
 import 'package:app_sinbi_apartment/components/component_notification.dart';
 import 'package:app_sinbi_apartment/components/component_subtitle_design.dart';
 import 'package:app_sinbi_apartment/components/component_title_design.dart';
@@ -247,8 +246,9 @@ class _PageMyHomeState extends State<PageMyHome> {
           border: Border.all(color: Colors.grey),
           borderRadius: BorderRadius.circular(15)),
       child: Container(
-        margin: EdgeInsets.fromLTRB(10, 0, 10, 0),
+        margin: EdgeInsets.fromLTRB(0, 0, 10, 0),
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -263,21 +263,21 @@ class _PageMyHomeState extends State<PageMyHome> {
                 Row(
                   children: [
                     Text(
-                        '${_adminCostItem.price == null ? '전월 관리비 처리중입니다' : _adminCostItem.price}원',
+                        _adminCostItem.price == 0 ? '추후 업데이트 예정입니다' : '${_adminCostItem.price}원',
                         style: TextStyle(
-                            fontSize: 28,
-                            letterSpacing: 1.2,
-                            fontWeight: FontWeight.w700)),
+                            fontSize: 23,
+                            //letterSpacing: 1.2,
+                            fontWeight: FontWeight.w700))
                   ],
                 ),
               ],
             ),
-            SizedBox(width: 80),
-            Row(
-              children: [
-                Image.asset('assets/sinbi5.png', width: 100, height: 100)
-              ],
-            )
+            //SizedBox(width: 80),
+            // Row(
+            //   children: [
+            //     Image.asset('assets/sinbi5.png', width: 100, height: 100)
+            //   ],
+            // )
           ],
         ),
       ),
@@ -305,5 +305,17 @@ class _PageMyHomeState extends State<PageMyHome> {
             ],
           );
         });
+  }
+  void _loadCost() {
+    if (_adminCostItem.price == null) {
+      Text(
+          '${_adminCostItem.price}원',
+          style: TextStyle(
+              fontSize: 28,
+              letterSpacing: 1.2,
+              fontWeight: FontWeight.w700));
+    } else {
+      Text('추후 업데이트 예정입니다.');
+    }
   }
 }

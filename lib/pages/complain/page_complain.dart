@@ -28,6 +28,7 @@ class _PageComplainState extends State<PageComplain>
     with SingleTickerProviderStateMixin {
   Icon _searchIcon = Icon(
     Icons.search,
+    color: Colors.black,
   );
   bool isSearchClicked = false;
   final TextEditingController _filter = new TextEditingController();
@@ -37,8 +38,6 @@ class _PageComplainState extends State<PageComplain>
   List<ComplainListItem> _list = [];
   late TabController _tabController;
   int _totalItemCount = 0;
-  int _currentPage = 1;
-  int _totalPage = 1;
 
   @override
   void initState() {
@@ -102,21 +101,6 @@ class _PageComplainState extends State<PageComplain>
                   //     title: Row(
                   //       mainAxisAlignment: MainAxisAlignment.start,
                   //       children: [
-                  //         // TextButton(
-                  //         //     onPressed: () async {
-                  //         //       await Navigator.push(
-                  //         //           context,
-                  //         //           MaterialPageRoute(builder:
-                  //         //               (context) => PageSetComplain())).then((value) => {
-                  //         //         setState(() {
-                  //         //           _loadList();
-                  //         //         })
-                  //         //       });
-                  //         //     },
-                  //         //     child: Text('글쓰기')
-                  //         // )
-                  //       ],
-                  //     ),
                   //     // background: Column(children: [
                   //     //   ComponentTitleDesign(title: '민원창구'),
                   //     //   SizedBox(height: 15),
@@ -145,12 +129,14 @@ class _PageComplainState extends State<PageComplain>
               },
               body: Container(
                 margin: EdgeInsets.fromLTRB(5, 0, 5, 0),
-                child: TabBarView(children: [
-                  _buildAllList(),
-                  PageTabViewReceived(),
-                  PageTabViewOngoing(),
-                  PageTabViewComplete(),
-                ]),
+                child: TabBarView(
+                    physics: NeverScrollableScrollPhysics(),
+                    children: [
+                      _buildAllList(),
+                      PageTabViewReceived(),
+                      PageTabViewOngoing(),
+                      PageTabViewComplete(),
+                    ]),
               ),
             ),
           ),
@@ -162,11 +148,13 @@ class _PageComplainState extends State<PageComplain>
       if (this._searchIcon.icon == Icons.search) {
         this._searchIcon = Icon(
           Icons.close,
+          color: Colors.black,
         );
         isSearchClicked = true;
       } else {
         this._searchIcon = Icon(
           Icons.search,
+          color: Colors.black,
         );
         isSearchClicked = false;
         _filter.clear();
@@ -176,9 +164,82 @@ class _PageComplainState extends State<PageComplain>
 
   SliverAppBar createSilverAppBar() {
     return SliverAppBar(
+      title: isSearchClicked
+          ? Container(
+              padding: EdgeInsets.only(bottom: 0),
+              constraints: BoxConstraints(minHeight: 30, maxHeight: 30),
+              width: 200,
+              child: FormBuilder(
+                key: _formKey,
+                child: Container(
+                  //color: Colors.white,
+                  child: FormBuilderTextField(
+                    name: 'title',
+                    initialValue: _title,
+                    keyboardType: TextInputType.text,
+                    textAlignVertical: TextAlignVertical.bottom,
+                    decoration: InputDecoration(
+                      border: OutlineInputBorder(),
+                      hintText: '검색어를 입력하세요...',
+                      hintStyle: TextStyle(color: Colors.black),
+                      enabledBorder:
+                          UnderlineInputBorder(borderSide: BorderSide.none),
+                      contentPadding: EdgeInsets.only(bottom: 12),
+                      focusedBorder:
+                          UnderlineInputBorder(borderSide: BorderSide.none),
+                      suffixIcon: IconButton(
+                          padding: EdgeInsets.only(top: 5, bottom: 0),
+                          onPressed: () {
+                            setState(() {
+                              _title =
+                                  _formKey.currentState!.fields['title']!.value;
+                            });
+                            _loadList();
+                          },
+                          icon: Icon(
+                            Icons.search,
+                            color: Colors.black,
+                          )),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : Text(
+              "민원창구",
+              style: TextStyle(
+                  color: Colors.black,
+                  letterSpacing: 2.5,
+                  fontWeight: FontWeight.w400),
+            ),
+      automaticallyImplyLeading: false,
+      leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(
+            Icons.arrow_back_ios_sharp,
+            color: Colors.black,
+          )),
       elevation: 0,
       backgroundColor: Colors.white,
       actions: <Widget>[
+        IconButton(
+            onPressed: () async {
+              await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PageSetComplain()))
+                  .then((value) => {
+                        setState(() {
+                          _loadList();
+                        })
+                      });
+            },
+            icon: Icon(
+              Icons.post_add,
+              color: Colors.black,
+            )),
         RawMaterialButton(
           elevation: 0.0,
           onPressed: () {
@@ -192,52 +253,15 @@ class _PageComplainState extends State<PageComplain>
           child: _searchIcon,
         ),
       ],
-      expandedHeight: 300,
+      expandedHeight: 250,
       floating: false,
       pinned: true,
+      snap: false,
       flexibleSpace: FlexibleSpaceBar(
           titlePadding: EdgeInsets.only(bottom: 15),
           centerTitle: true,
-          title: isSearchClicked
-              ? Container(
-                  padding: EdgeInsets.only(bottom: 2),
-                  constraints: BoxConstraints(minHeight: 30, maxHeight: 30),
-                  width: 200,
-                  child: FormBuilder(
-                    key: _formKey,
-                    child: Container(
-                      color: Colors.grey,
-                      margin: EdgeInsets.fromLTRB(10, 0, 30, 0),
-                      child: FormBuilderTextField(
-                        name: 'title',
-                        initialValue: _title,
-                        keyboardType: TextInputType.text,
-                        decoration: InputDecoration(
-                          hintText: 'Search...',
-                          hintStyle: TextStyle(color: Colors.black),
-                          suffixIcon: IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  _title = _formKey
-                                      .currentState!.fields['title']!.value;
-                                });
-                                _loadList();
-                              },
-                              icon: Icon(
-                                Icons.search,
-                                color: Colors.white,
-                              )),
-                        ),
-                      ),
-                    ),
-                  ),
-                )
-              : Text(
-                  "민원창구",
-                  style: TextStyle(color: Colors.black),
-                ),
           background: Image.asset(
-            "assets/xi.jpg",
+            "assets/xi2.jpg",
             fit: BoxFit.cover,
           )),
     );

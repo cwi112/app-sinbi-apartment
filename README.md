@@ -1,16 +1,15 @@
-# app_sinbi_apartment
+# 신비아파트
 
-A new Flutter project.
+아파트 입주민이 소식을 보고 민원과 방문 차량을 신청하는 앱입니다. 서버는 [api-sinbi-apartment](https://github.com/cwi112/api-sinbi-apartment)입니다.
 
-## Getting Started
+## 주요 기능
 
-This project is a starting point for a Flutter application.
+- 아파트 소식 보기와 댓글
+- 민원 등록, 접수 · 진행 중 · 완료 상태별 보기
+- 카테고리별 입주민 모임
+- 방문 차량 신청
+- 우리 집: 관리비, 세대원, 차량
 
-A few resources to get you started if this is your first Flutter project:
+## 사용 기술
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter, Dio, flutter_form_builder, shared_preferences
